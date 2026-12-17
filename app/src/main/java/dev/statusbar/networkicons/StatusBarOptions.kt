@@ -32,6 +32,7 @@ internal data class BatteryLineColors(
 internal data class StatusBarOptions(
     val showWeather: Boolean = false,
     val showWeatherCondition: Boolean = false,
+    val showWeatherUnit: Boolean = true,
     val weatherLanguage: WeatherLanguage = WeatherLanguage.SYSTEM,
     val speedColors: Boolean = false,
     val mediumSpeedKb: Int = DEFAULT_MEDIUM_SPEED_KB,
@@ -71,6 +72,7 @@ internal data class StatusBarOptions(
     fun save(editor: SharedPreferences.Editor) {
         editor.putBoolean("show_weather", showWeather)
             .putBoolean("show_weather_condition", showWeatherCondition)
+            .putBoolean("show_weather_unit", showWeatherUnit)
             .putString("weather_language", weatherLanguage.name)
             .putBoolean("speed_colors", speedColors)
             .putInt("medium_speed_kb", mediumSpeedKb)
@@ -124,6 +126,7 @@ internal data class StatusBarOptions(
             return StatusBarOptions(
                 showWeather = values["show_weather"] == true,
                 showWeatherCondition = values["show_weather_condition"] == true,
+                showWeatherUnit = values["show_weather_unit"] as? Boolean ?: true,
                 weatherLanguage = WeatherLanguage.entries.firstOrNull { it.name == values["weather_language"] }
                     ?: WeatherLanguage.SYSTEM,
                 speedColors = values["speed_colors"] == true,

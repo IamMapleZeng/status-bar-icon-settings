@@ -12,6 +12,7 @@
     <string name="section_line">电量显示</string>
     <string name="section_clock">时间显示</string>
     <string name="weather_condition">显示天气状况</string>
+    <string name="weather_unit">显示温度单位</string>
     <string name="weather_language">天气语言</string>
     <string name="weather_language_value">天气语言（%1$s）</string>
     <string-array name="weather_languages">

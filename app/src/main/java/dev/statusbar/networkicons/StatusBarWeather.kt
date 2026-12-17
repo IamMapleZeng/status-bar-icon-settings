@@ -30,6 +30,7 @@ internal class StatusBarWeather(
     private var generation = 0
     private var reserved = 0
     private var showCondition = false
+    private var showUnit = true
     private var rainNotice = false
     private var rainDrops = false
     private var rainWasShown = false
@@ -55,11 +56,18 @@ internal class StatusBarWeather(
         frame.removeView(label)
     }
 
-    fun configure(showCondition: Boolean, language: WeatherLanguage, rainNotice: Boolean, rainDrops: Boolean) {
-        if (this.showCondition == showCondition && this.language == language &&
-            this.rainNotice == rainNotice && this.rainDrops == rainDrops
+    fun configure(
+        showCondition: Boolean,
+        showUnit: Boolean,
+        language: WeatherLanguage,
+        rainNotice: Boolean,
+        rainDrops: Boolean,
+    ) {
+        if (this.showCondition == showCondition && this.showUnit == showUnit &&
+            this.language == language && this.rainNotice == rainNotice && this.rainDrops == rainDrops
         ) return
         this.showCondition = showCondition
+        this.showUnit = showUnit
         this.language = language
         this.rainNotice = rainNotice
         this.rainDrops = rainDrops
@@ -109,7 +117,8 @@ internal class StatusBarWeather(
     }
 
     private fun show(reading: Reading?) {
-        val temperature = reading?.temperature.orEmpty()
+        val rawTemperature = reading?.temperature.orEmpty()
+        val temperature = if (showUnit) rawTemperature else rawTemperature.replace(temperatureUnit, "")
         val selectedLanguage = when (language) {
             WeatherLanguage.SYSTEM -> label.resources.configuration.locales[0]?.language.orEmpty()
             WeatherLanguage.CHINESE -> "zh"
@@ -127,7 +136,7 @@ internal class StatusBarWeather(
             if (abbreviated.isEmpty()) temperature else "$abbreviated $temperature"
         }
         label.text = display
-        label.contentDescription = rainLabel ?: reading?.let { listOfNotNull(description, temperature).joinToString(" ") }
+        label.contentDescription = rainLabel ?: reading?.let { listOfNotNull(description, rawTemperature).joinToString(" ") }
         label.visibility = if (reading == null) View.GONE else View.VISIBLE
         val showRainEffect = rainLabel != null && rainDrops
         if (!showRainEffect) rainEffect.stop()
@@ -188,6 +197,7 @@ internal class StatusBarWeather(
             "Severe sandstorm", "Sandstorm", "Sand", "Blowing sand", "Hail", "Dust", "Haze", "Freezing rain",
         )
         val validTemperature = Regex("[+−-]?\\d{1,3}(?:[.,]\\d)?\\s*(?:℃|℉|°[CF]?)")
+        val temperatureUnit = Regex("\\s*(?:℃|℉|°[CF]?)$")
 
         fun read(context: Context): Reading? = try {
             context.contentResolver.query(uri, null, null, null, null)

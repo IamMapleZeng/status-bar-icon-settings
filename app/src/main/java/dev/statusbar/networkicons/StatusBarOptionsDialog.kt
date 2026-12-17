@@ -92,6 +92,9 @@ internal fun showStatusBarOptions(
     toggle(context.getString(R.string.weather_condition), initial.showWeatherCondition) {
         draft = draft.copy(showWeatherCondition = it)
     }
+    toggle(context.getString(R.string.weather_unit), initial.showWeatherUnit) {
+        draft = draft.copy(showWeatherUnit = it)
+    }
     val weatherLanguages = context.resources.getStringArray(R.array.weather_languages)
     body.addView(Button(context).apply {
         fun updateLabel() {

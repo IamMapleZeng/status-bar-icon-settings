@@ -323,8 +323,8 @@ class NetworkIconModule : XposedModule() {
             return
         }
         weatherViews[host]?.get()?.let {
-            it.configure(current.options.showWeatherCondition, current.options.weatherLanguage,
-                current.options.rainNotice, current.options.rainDrops)
+            it.configure(current.options.showWeatherCondition, current.options.showWeatherUnit,
+                current.options.weatherLanguage, current.options.rainNotice, current.options.rainDrops)
             return
         }
         val resources = host.resources
@@ -333,8 +333,8 @@ class NetworkIconModule : XposedModule() {
         val frame = contents.parent as? android.widget.FrameLayout ?: return
         if (contents.layoutParams !is android.widget.FrameLayout.LayoutParams) return
         val weather = StatusBarWeather(frame, contents)
-        weather.configure(current.options.showWeatherCondition, current.options.weatherLanguage,
-            current.options.rainNotice, current.options.rainDrops)
+        weather.configure(current.options.showWeatherCondition, current.options.showWeatherUnit,
+            current.options.weatherLanguage, current.options.rainNotice, current.options.rainDrops)
         weatherTint?.let(weather::tint)
         weather.install()
         weatherViews[host] = WeakReference(weather)
